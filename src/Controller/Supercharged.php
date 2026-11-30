@@ -40,6 +40,7 @@ class Supercharged extends WebAuthn
         $t = new Template($this->config, $templateFile);
         $t->data['UserID'] = $state['FIDO2Username'];
         $t->data['FIDO2Tokens'] = $state['FIDO2Tokens'];
+        $t->data['Registration'] = $state['Registration'];
         // in case IdPs want to override UI and display SP-specific content
         $t->data['entityid'] = $state['SPMetadata']['entityid'] ?? 'WEBAUTHN-SP-NONE';
 
